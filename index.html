@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelvin Oyugi | Terminal CV</title>
+  <style>
+    :root {
+      --bg: #0b1221;
+      --panel: #0f1a2e;
+      --text: #dce6ff;
+      --accent: #7de2d1;
+      --muted: #8fa1c1;
+      --cursor: #7de2d1;
+      --warning: #ffce6b;
+      --success: #8aff80;
+      --error: #ff7b8a;
+      --mono: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, rgba(125,226,209,0.08), transparent 25%),
+                  radial-gradient(circle at 80% 10%, rgba(255,206,107,0.08), transparent 25%),
+                  radial-gradient(circle at 50% 80%, rgba(138,255,128,0.05), transparent 30%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .frame {
+      width: min(960px, 100%);
+      background: linear-gradient(145deg, rgba(15,26,46,0.9), rgba(9,15,28,0.9));
+      border: 1px solid rgba(125,226,209,0.2);
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(125,226,209,0.15);
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(10px);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red { background: #ff7b7b; }
+    .dot.yellow { background: #ffd166; }
+    .dot.green { background: #8aff80; }
+    .titlebar span { color: var(--muted); font-size: 13px; letter-spacing: 0.6px; }
+    .terminal {
+      padding: 18px;
+      height: 640px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .output {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(125,226,209,0.4) transparent;
+    }
+    .output::-webkit-scrollbar { width: 8px; }
+    .output::-webkit-scrollbar-thumb { background: rgba(125,226,209,0.35); border-radius: 4px; }
+    .line { margin: 4px 0; white-space: pre-wrap; word-break: break-word; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .warning { color: var(--warning); }
+    .success { color: var(--success); }
+    .error { color: var(--error); }
+    .prompt-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid rgba(125,226,209,0.1);
+    }
+    .prompt-label { color: var(--accent); }
+    input {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font: 15px var(--mono);
+      outline: none;
+      padding: 8px 0;
+    }
+    .blink {
+      border-right: 2px solid var(--cursor);
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(125,226,209,0.12);
+      color: var(--accent);
+      font-size: 12px;
+      margin-right: 6px;
+      border: 1px solid rgba(125,226,209,0.3);
+    }
+    .grid { display: grid; gap: 4px; }
+    .grid.two { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="titlebar">
+      <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+      <span>kelvin-oyugi@terminal-cv: ~</span>
+    </div>
+    <div class="terminal">
+      <div id="output" class="output" aria-live="polite"></div>
+      <div class="prompt-row">
+        <div class="prompt-label">kelvin@cv:~$</div>
+        <input id="input" autocomplete="off" aria-label="terminal input" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      hero: [
+        "Hello, I'm Kelvin Oyugi — a technology enthusiast focused on emerging tech,",
+        "user experience, and business growth. I love solving complex problems with",
+        "creative, modern solutions."
+      ],
+      profile: [
+        "I am a passionate technology enthusiast with a strong drive for innovation and problem-solving.",
+        "I explore new solutions that enhance efficiency, improve user experiences, and drive business growth.",
+        "I thrive in dynamic environments, applying modern technologies to build creative, effective solutions.",
+        "Continuous learning and adaptability keep me valuable in any tech-driven role."
+      ],
+      experience: [
+        {
+          role: "Co-designer & Ocean Literacy Field Educator",
+          org: "Trash Talk In Action Organisation",
+          time: "May 2023 - Present",
+          bullets: [
+            "Program development and implementation",
+            "Community engagement and advocacy",
+            "Youth and kids empowerment",
+            "Partnership building and fundraising",
+            "Technology integration"
+          ]
+        },
+        {
+          role: "Project Coordinator",
+          org: "Ng'arisha Youth Center",
+          time: "2016 - Present",
+          bullets: [
+            "Event coordination",
+            "Monitoring and evaluating activities",
+            "Community engagement",
+            "Project management",
+            "Technology integration"
+          ]
+        },
+        {
+          role: "IT Person",
+          org: "Nebsam Digital Solutions",
+          time: "2021 - Present",
+          bullets: [
+            "Technical support and troubleshooting",
+            "Documentation and reporting",
+            "Client relations",
+            "Website design, maintenance, online marketing strategy",
+            "System development and network administration",
+            "Conducting end-user trainings"
+          ]
+        }
+      ],
+      education: [
+        { school: "Multimedia University of Kenya", cred: "BSc. Information Technology", time: "2012 - 2016" },
+        { school: "Maseno School", cred: "KCSE", time: "2007 - 2010" },
+        { school: "Hekima Primary School", cred: "KCPE", time: "1998 - 2006" }
+      ],
+      skills: [
+        "Flexibility",
+        "Industry awareness",
+        "Time management",
+        "Communication",
+        "Project management"
+      ],
+      interests: [
+        "Technology innovations",
+        "Ocean conservation",
+        "Community engagement"
+      ],
+      contact: {
+        phone: "+254759293030",
+        email: "kelvinoyugi01@gmail.com",
+        location: "Kenya"
+      },
+      reference: [
+        { name: "Samuel Kanini (Director)", org: "Nebsam Digital Solutions (K) Ltd", phone: "+254727727461", email: "info@nebsamdigitall.com", location: "Mombasa, Kenya" },
+        { name: "Carol Anami (Founder)", org: "Ng'arisha Youth Center", phone: "+254722106198", email: "anamicaro@yahoo.com" }
+      ],
+      commands: ["help","profile","experience","education","skills","interests","contact","reference","clear"]
+    };
+
+    const outputEl = document.getElementById("output");
+    const inputEl = document.getElementById("input");
+
+    const print = (text, cls="") => {
+      const div = document.createElement("div");
+      div.className = `line ${cls}`;
+      div.textContent = text;
+      outputEl.appendChild(div);
+      outputEl.scrollTop = outputEl.scrollHeight;
+    };
+
+    const printBlock = (lines, cls="") => lines.forEach(l => print(l, cls));
+
+    const render = {
+      help() {
+        print("Available commands:", "accent");
+        data.commands.forEach(cmd => print("  - " + cmd, "muted"));
+      },
+      profile() { printBlock(data.profile); },
+      education() {
+        print("Education:", "accent");
+        data.education.forEach(ed => {
+          print(`${ed.time} — ${ed.school}`);
+          print(`  ${ed.cred}`, "muted");
+        });
+      },
+      skills() {
+        print("Skills:", "accent");
+        data.skills.forEach(s => print("  • " + s));
+      },
+      interests() {
+        print("Interests:", "accent");
+        data.interests.forEach(s => print("  • " + s));
+      },
+      contact() {
+        print("Contact:", "accent");
+        print(`  Phone: ${data.contact.phone}`);
+        print(`  Email: ${data.contact.email}`);
+        print(`  Location: ${data.contact.location}`);
+      },
+      reference() {
+        print("References:", "accent");
+        data.reference.forEach(r => {
+          print(`  ${r.name} — ${r.org}`);
+          if (r.phone) print(`    Phone: ${r.phone}`, "muted");
+          if (r.email) print(`    Email: ${r.email}`, "muted");
+          if (r.location) print(`    Location: ${r.location}`, "muted");
+        });
+      },
+      experience() {
+        print("Experience:", "accent");
+        data.experience.forEach(xp => {
+          print(`${xp.time} — ${xp.role} @ ${xp.org}`);
+          xp.bullets.forEach(b => print(`  • ${b}`, "muted"));
+        });
+      },
+      clear() { outputEl.innerHTML = ""; }
+    };
+
+    const dispatch = (cmd) => {
+      if (!cmd) return;
+      const fn = render[cmd];
+      if (fn) fn();
+      else print(`Unknown command: ${cmd}. Type 'help'.`, "error");
+    };
+
+    const banner = () => {
+      print("Welcome to Kelvin Oyugi's Terminal CV", "success");
+      print("Type 'help' to explore.", "muted");
+      print("");
+      printBlock(data.hero, "muted");
+      print("");
+    };
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const cmd = inputEl.value.trim().toLowerCase();
+        print(`kelvin@cv:~$ ${cmd}`, "accent");
+        dispatch(cmd);
+        inputEl.value = "";
+      }
+    });
+
+    banner();
+    inputEl.focus();
+  </script>
+</body>
+</html>
